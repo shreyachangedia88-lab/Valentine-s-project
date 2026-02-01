@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #fff0f3; /* Soft pink */
+      font-family: 'Arial', sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      text-align: center;
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .buttons {
+      margin-top: 30px;
+      height: 50px; /* Space for the "No" button to move within */
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    #yesButton {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #noButton {
+      background-color: #dee2e6;
+      position: absolute; /* Crucial for moving */
+      transition: 0.1s;
+    }
+
+    /* This part is hidden until the end */
+    #success {
+      display: none;
+      text-align: center;
+    }
+
+    #success img {
+      max-width: 300px;
+      border-radius: 15px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="main-card" class="card">
+    <h1>Will you be my Valentine?</h1>
+    <div class="buttons">
+      <button id="yesButton">Yes</button>
+      <button id="noButton">No</button>
+    </div>
+  </div>
+
+  <div id="success">
+    <h1>YAY! ❤️</h1>
+    <p>I knew you couldn't say no!</p>
+    <img src="your-favorite-photo.jpg" alt="Our Trek Date">
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noButton');
+    const yesBtn = document.getElementById('yesButton');
+    const mainCard = document.getElementById('main-card');
+    const successSection = document.getElementById('success');
+
+    // The "Runaway" Logic
+    noBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    });
+
+    // The "Yes" Logic
+    yesBtn.addEventListener('click', () => {
+      mainCard.style.display = 'none';
+      successSection.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
